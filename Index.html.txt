@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LifeNote Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<aside>
+    <h2>LifeNote</h2>
+
+    <nav>
+        <button>Dashboard</button>
+        <button>Journal</button>
+        <button>Routine</button>
+        <button>Memories</button>
+        <button>Settings</button>
+    </nav>
+
+</aside>
+
+
+<main>
+
+<header>
+<h1>Good Day 👋</h1>
+<p id="date"></p>
+</header>
+
+
+<section class="card">
+
+<h2>Today's Journal</h2>
+
+<input id="title" placeholder="Entry title">
+
+<select id="mood">
+<option>Happy</option>
+<option>Calm</option>
+<option>Focused</option>
+<option>Sad</option>
+<option>Excited</option>
+</select>
+
+
+<textarea id="entry"
+placeholder="Write about your day, thoughts, experiences..."></textarea>
+
+
+<button id="save">
+Save Entry
+</button>
+
+</section>
+
+
+
+<section class="card">
+
+<h2>Daily Routine</h2>
+
+<label>
+<input type="checkbox"> Morning Routine
+</label>
+
+<label>
+<input type="checkbox"> Exercise
+</label>
+
+<label>
+<input type="checkbox"> Learning
+</label>
+
+<label>
+<input type="checkbox"> Reflection
+</label>
+
+
+</section>
+
+
+
+<section class="card">
+
+<h2>Previous Memories</h2>
+
+<div id="entries"></div>
+
+</section>
+
+
+</main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

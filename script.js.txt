@@ -1,0 +1,123 @@
+const date = document.getElementById("date");
+
+date.innerHTML = new Date().toDateString();
+
+
+
+const saveBtn = document.getElementById("save");
+
+
+saveBtn.onclick = function(){
+
+
+let title =
+document.getElementById("title").value;
+
+
+let mood =
+document.getElementById("mood").value;
+
+
+let text =
+document.getElementById("entry").value;
+
+
+
+if(text===""){
+
+alert("Write something first");
+
+return;
+
+}
+
+
+
+let journal = {
+
+title:title,
+
+mood:mood,
+
+text:text,
+
+date:new Date().toDateString()
+
+};
+
+
+
+let saved =
+JSON.parse(localStorage.getItem("journal")) || [];
+
+
+
+saved.push(journal);
+
+
+
+localStorage.setItem(
+"journal",
+JSON.stringify(saved)
+);
+
+
+
+displayEntries();
+
+
+
+document.getElementById("entry").value="";
+
+alert("Entry saved successfully");
+
+
+}
+
+
+
+
+function displayEntries(){
+
+
+let container =
+document.getElementById("entries");
+
+
+container.innerHTML="";
+
+
+
+let saved =
+JSON.parse(localStorage.getItem("journal")) || [];
+
+
+
+saved.reverse().forEach(item=>{
+
+
+container.innerHTML += `
+
+<div class="entry">
+
+<h3>${item.title}</h3>
+
+<p>${item.date}</p>
+
+<p>Mood: ${item.mood}</p>
+
+<p>${item.text}</p>
+
+</div>
+
+`;
+
+
+});
+
+
+}
+
+
+
+displayEntries();
